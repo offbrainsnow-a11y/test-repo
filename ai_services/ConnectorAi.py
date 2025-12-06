@@ -28,6 +28,7 @@ class ConnectorAi:
         }
 
     def _generate_prompt(self, subs: List[SubtitleItem], scene: ScenarioBlock) -> str:
+        """Генерує текстовий промпт для Gemini AI."""
         subs_text = "\n".join([f"[{s.index}] {s.start_time} - {s.end_time}: {s.text}" for s in subs])
         scene_text = f"DESC: {scene.description}\nDIALOG:\n" + "\n".join(
             [f"{p['char']}: {p['text']}" for p in scene.phrases])
