@@ -13,11 +13,23 @@ class SceneTransformerAi:
         return {
             "type": "object",
             "properties": {
-                "description": {"type": "string", "description": "Головна екшн-сцена та локація."},
-                "characters": {"type": "array", "description": "Список персонажів, що з'являються у сцені.",
-                               "items": {"type": "string"}},
-                "locations": {"type": "array", "description": "Конкретні локації/предмети, згадані у сцені.",
-                              "items": {"type": "string"}},
+                "description": {
+                    "type": "array", 
+                    "description": "Описи сцени у вигляді текстових рядків.",
+                },
+
+                "characters": {
+                    "type": "array", 
+                    "description": "Список персонажів, що з'являються у сцені.",
+                    "items": {"type": "string"}
+                },
+
+                "locations": {
+                    "type": "array", 
+                    "description": "Конкретні локації/предмети, згадані у сцені.",
+                    "items": {"type": "string"}
+                },
+                
                 "phrases": {
                     "type": "array",
                     "description": "Список діалогів у форматі [Персонаж]: [Репліка]",
